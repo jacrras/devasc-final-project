@@ -1,0 +1,25 @@
+name: Validacion Proyecto DEVASC
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Mostrar estructura del proyecto
+        run: ls -R
+
+      - name: Validar archivos principales
+        run: |
+          test -f README.md
+          test -f ansible/hosts
+          test -f ansible/playbook.yml
+          test -f ansible/api-playbook.yml
+          echo "Proyecto validado correctamente"
