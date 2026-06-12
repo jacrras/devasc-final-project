@@ -1,0 +1,21 @@
+---
+- name: Integracion API GitHub
+  hosts: ubuntu
+
+  tasks:
+
+    - name: Consultar API GitHub
+      uri:
+        url: https://api.github.com
+        method: GET
+        return_content: yes
+      register: github_api
+
+    - name: Guardar respuesta JSON
+      copy:
+        content: "{{ github_api.content }}"
+        dest: /tmp/github_api.json
+
+    - name: Mostrar mensaje
+      debug:
+        msg: "API GitHub consultada correctamente"

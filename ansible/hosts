@@ -1,0 +1,2 @@
+[ubuntu]
+192.168.116.130 ansible_user=jorge ansible_password=jorge

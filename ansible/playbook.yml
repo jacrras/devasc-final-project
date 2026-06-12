@@ -1,0 +1,13 @@
+---
+- name: Proyecto Final Automatizacion
+  hosts: ubuntu
+
+  tasks:
+    - name: Crear archivo de evidencia en Ubuntu
+      file:
+        path: /tmp/evidencia_ansible_jorge.txt
+        state: touch
+
+    - name: Mostrar mensaje de ejecucion
+      debug:
+        msg: "Automatizacion ejecutada correctamente desde Rocky Linux hacia Ubuntu"
